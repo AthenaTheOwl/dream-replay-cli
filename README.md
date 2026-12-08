@@ -25,6 +25,11 @@ down, and shows it to a human before anything gets promoted.
 
 ## try it
 
+The committed trace sample contains 14 events from June 15–18, 2026. A replay
+of `2026-W25` selects all 14 and produces eight candidates. Select `2026-W49`
+against those same inputs and the result is zero. The CLI and interactive
+replay select events by UTC ISO week. Timestamps without an offset use UTC.
+
 No setup, no args. Reads the committed `dreams/2026-W25/` corpus and
 prints the week's candidates ranked by how much trace evidence backs
 each one:

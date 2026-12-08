@@ -27,6 +27,15 @@ A shorter memory can force the agent to reconstruct facts it previously retained
 so token count alone is an incomplete adoption criterion. This is an experiment
 to run on the portfolio, not a measured efficiency claim about this CLI.
 
+Record the model and harness before promoting a skill across runtimes. In the
+December 1 Freehand preprint, its authors report that their harness beat the
+first-party harnesses in all 11 frontier-model settings they tested. The
+first-party harnesses won the lower-tier comparison. A reviewer considering a
+new default can replay the same task on each model the rule would govern and
+keep the change local if the result reverses. The paper supplies a reason to
+run that check. Only the local trace supplies evidence for a candidate in this
+CLI. [Freehand, version 1](https://arxiv.org/abs/2612.02442v1)
+
 The human promotion boundary in
 [DEC-001](../decisions/DEC-001-promotion-gate-rules.md) remains in force. A
 reviewer may also track a candidate in the separate `review-queue` tool, but a

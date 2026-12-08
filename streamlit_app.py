@@ -37,6 +37,7 @@ if _SRC.is_dir() and str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 # The real engine — imported, not reimplemented.
+from dreamreplay.ingest.trace_loader import events_in_week
 from dreamreplay.models import InternalEvent, SpecRequirement
 from dreamreplay.synthesize.candidate_memory import synthesize_memory
 from dreamreplay.synthesize.candidate_skills import synthesize_skills
@@ -196,6 +197,7 @@ with col_t:
         ),
     )
 with col_s:
+    replay_week = st.text_input("Replay week (UTC)", value=week)
     spec_ids_text = st.text_area(
         "known spec requirement IDs",
         value=_DEFAULT_SPEC_IDS,
@@ -225,7 +227,10 @@ def _parse_events(text: str) -> tuple[list[InternalEvent], list[str]]:
         if not isinstance(record, dict):
             errors.append(f"line {n}: expected a JSON object, got {type(record).__name__}")
             continue
-        events.append(InternalEvent.from_dict(record))
+        try:
+            events.append(InternalEvent.from_dict(record))
+        except ValueError as exc:
+            errors.append(f"line {n}: {exc}")
     return events, errors
 
 
@@ -238,15 +243,23 @@ def _parse_spec_ids(text: str) -> list[SpecRequirement]:
     ]
 
 
-events, parse_errors = _parse_events(traces_text)
+input_events, parse_errors = _parse_events(traces_text)
 spec_reqs = _parse_spec_ids(spec_ids_text)
 
 if parse_errors:
     st.error("could not parse some trace lines:\n\n" + "\n".join(f"- {e}" for e in parse_errors))
+    st.stop()
 
-if not events:
+if not input_events:
     st.warning("no valid trace events parsed — paste at least one JSON event line above.")
     st.stop()
+
+try:
+    events = events_in_week(input_events, replay_week)
+except ValueError as exc:
+    st.error(str(exc))
+    st.stop()
+st.caption(f"{replay_week} includes {len(events)} of {len(input_events)} input events in UTC.")
 
 # Drive the REAL engine: the four synthesis rules + the same final sort the
 # `show` verb and `run` pipeline use.
@@ -259,7 +272,7 @@ live_candidates = (
 live_candidates.sort(key=lambda c: (-c.evidence_count, c.kind, c.slug))
 
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("events ingested", len(events))
+m1.metric("events in week", len(events))
 m2.metric("candidates derived", len(live_candidates))
 m3.metric(
     "strongest evidence",

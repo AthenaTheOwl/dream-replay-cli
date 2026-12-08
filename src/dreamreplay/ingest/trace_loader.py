@@ -7,6 +7,8 @@ for the trace-to-eval-harness JSONL format).
 from __future__ import annotations
 
 import json
+import re
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Iterable, Iterator, Protocol
 
@@ -50,10 +52,37 @@ class TraceToEvalHarnessAdapter:
                         f"{path}:{line_number}: expected object, got "
                         f"{type(record).__name__}"
                     )
-                yield InternalEvent.from_dict(record)
+                try:
+                    yield InternalEvent.from_dict(record)
+                except ValueError as exc:
+                    raise ValueError(f"{path}:{line_number}: {exc}") from exc
 
 
 DEFAULT_ADAPTERS: tuple[TraceAdapter, ...] = (TraceToEvalHarnessAdapter(),)
+
+
+def events_in_week(events: Iterable[InternalEvent], week: str) -> list[InternalEvent]:
+    """Select events by UTC ISO week. Treat timestamps without an offset as UTC."""
+    match = re.fullmatch(r"(\d{4})-W(\d{2})", week)
+    if not match:
+        raise ValueError(f"expected ISO week YYYY-WNN, got {week!r}")
+    year, number = map(int, match.groups())
+    try:
+        date.fromisocalendar(year, number, 1)
+    except ValueError as exc:
+        raise ValueError(f"invalid ISO week {week!r}") from exc
+
+    selected: list[InternalEvent] = []
+    for index, event in enumerate(events, start=1):
+        try:
+            stamp = datetime.fromisoformat(event.timestamp)
+        except ValueError as exc:
+            raise ValueError(f"event {index} has invalid ISO timestamp {event.timestamp!r}") from exc
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        if stamp.astimezone(timezone.utc).date().isocalendar()[:2] == (year, number):
+            selected.append(event)
+    return selected
 
 
 def load_events(

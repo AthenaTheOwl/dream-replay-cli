@@ -19,7 +19,7 @@ DREAMS_DIR = REPO_ROOT / "dreams"
 
 from dreamreplay.ingest.decision_ledger import parse_decision_ledger
 from dreamreplay.ingest.spec_ledger import parse_spec_ledger
-from dreamreplay.ingest.trace_loader import load_events
+from dreamreplay.ingest.trace_loader import events_in_week, load_events
 from dreamreplay.render.dreams_dir import (
     RenderInputs,
     group_candidates,
@@ -37,6 +37,8 @@ from dreamreplay.synthesize.candidate_tests import synthesize_tests
 class RunResult:
     out_dir: Path
     total_candidates: int
+    selected_events: int
+    input_events: int
 
 
 def run_pipeline(
@@ -47,7 +49,8 @@ def run_pipeline(
     week_label: str,
     run_date: str,
 ) -> RunResult:
-    events = load_events(traces)
+    input_events = load_events(traces)
+    events = events_in_week(input_events, week_label)
     spec_requirements = parse_spec_ledger(spec_ledger)
     parse_decision_ledger(decision_ledger)
 
@@ -67,7 +70,7 @@ def run_pipeline(
         candidates_by_kind=grouped,
     )
     render_dreams(inputs, out)
-    return RunResult(out_dir=out, total_candidates=len(all_candidates))
+    return RunResult(out, len(all_candidates), len(events), len(input_events))
 
 
 @click.group()
@@ -248,7 +251,7 @@ def cmd_show() -> None:
     "--week",
     "week",
     required=True,
-    help="Week label, e.g. 2026-W25.",
+    help="Select events in this UTC ISO week, e.g. 2026-W25.",
 )
 @click.option(
     "--run-date",
@@ -276,9 +279,8 @@ def cmd_run(
     except Exception as exc:
         click.echo(f"error: {exc}", err=True)
         sys.exit(1)
-    click.echo(
-        f"wrote {result.total_candidates} candidate(s) to {result.out_dir}"
-    )
+    click.echo(f"{week}: selected {result.selected_events} of {result.input_events} trace events (UTC)")
+    click.echo(f"wrote {result.total_candidates} candidate(s) to {result.out_dir}")
 
 
 if __name__ == "__main__":

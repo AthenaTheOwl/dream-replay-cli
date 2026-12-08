@@ -12,14 +12,19 @@ class InternalEvent:
 
     @classmethod
     def from_dict(cls, d: dict) -> "InternalEvent":
-        raw_payload = d.get("payload", {}) or {}
+        for name in ("timestamp", "kind", "actor"):
+            if not isinstance(d.get(name), str) or not d[name].strip():
+                raise ValueError(f"trace event requires nonempty string {name!r}")
+        raw_payload = d.get("payload", {})
+        if not isinstance(raw_payload, dict):
+            raise ValueError("trace event payload must be an object")
         items = tuple(
             sorted((str(k), str(v)) for k, v in raw_payload.items())
         )
         return cls(
-            timestamp=str(d.get("timestamp", "")),
-            kind=str(d.get("kind", "")),
-            actor=str(d.get("actor", "")),
+            timestamp=d["timestamp"],
+            kind=d["kind"],
+            actor=d["actor"],
             payload=items,
         )
 
