@@ -37,3 +37,16 @@ def test_show_is_not_a_raw_json_dump() -> None:
 
 def test_latest_index_points_at_committed_corpus() -> None:
     assert _latest_index() == DOGFOOD_INDEX
+
+
+def test_custom_directory_and_invalid_index(tmp_path) -> None:
+    runner = CliRunner()
+    index = tmp_path / "index.json"
+    index.write_bytes(DOGFOOD_INDEX.read_bytes())
+    assert "8 candidate(s)" in runner.invoke(main, ["show", str(tmp_path)]).output
+    assert runner.invoke(main, ["validate", str(index)]).exit_code == 0
+    index.write_text("{}", encoding="utf-8")
+    for command in ("show", "validate"):
+        result = runner.invoke(main, [command, str(tmp_path)])
+        assert result.exit_code == 1
+        assert "required property" in result.output

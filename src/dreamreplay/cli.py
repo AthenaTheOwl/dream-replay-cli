@@ -13,9 +13,11 @@ from pathlib import Path
 import click
 from jsonschema import Draft202012Validator
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-SCHEMA_PATH = REPO_ROOT / "schemas" / "dream.schema.json"
-DREAMS_DIR = REPO_ROOT / "dreams"
+ASSET_ROOT = Path(__file__).resolve().parent / "_assets"
+if not ASSET_ROOT.is_dir():
+    ASSET_ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_PATH = ASSET_ROOT / "schemas" / "dream.schema.json"
+DREAMS_DIR = ASSET_ROOT / "dreams"
 
 from dreamreplay.ingest.decision_ledger import parse_decision_ledger
 from dreamreplay.ingest.spec_ledger import parse_spec_ledger
@@ -79,22 +81,30 @@ def main() -> None:
     """DreamReplay CLI — propose candidates, never promote."""
 
 
-@main.command("validate")
-def cmd_validate() -> None:
-    """Validate the committed dream corpus against dream.schema.json.
+def _index_path(path: Path) -> Path:
+    return path / "index.json" if path.is_dir() else path
 
-    No args. Reads only the committed `dreams/*/index.json` files and
-    checks each against the schema. Writes nothing, needs no network or
-    secrets. Exits 0 when every committed index validates clean.
-    """
+
+def _read_valid_index(path: Path) -> dict:
     try:
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        click.echo(f"validate: missing schema {SCHEMA_PATH}", err=True)
-        sys.exit(1)
-    validator = Draft202012Validator(schema)
+        index = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise click.ClickException(f"cannot read dream index or schema: {exc}") from exc
+    errors = []
+    for error in Draft202012Validator(schema).iter_errors(index):
+        location = ".".join(str(part) for part in error.absolute_path)
+        errors.append(f"{path}: {location}: {error.message}")
+    if errors:
+        raise click.ClickException("\n".join(errors))
+    return index
 
-    paths = sorted(DREAMS_DIR.glob("*/index.json"))
+
+@main.command("validate")
+@click.argument("path", required=False, type=click.Path(exists=True, path_type=Path))
+def cmd_validate(path: Path | None = None) -> None:
+    """Validate a run directory or index.json. With no path, check the bundled corpus."""
+    paths = [_index_path(path)] if path is not None else sorted(DREAMS_DIR.glob("*/index.json"))
     if not paths:
         click.echo("validate: no committed dream corpus to check")
         return
@@ -102,13 +112,9 @@ def cmd_validate() -> None:
     errors: list[str] = []
     for path in paths:
         try:
-            instance = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            errors.append(f"{path}: invalid JSON ({exc.msg})")
-            continue
-        for err in validator.iter_errors(instance):
-            loc = ".".join(str(p) for p in err.absolute_path)
-            errors.append(f"{path}: {loc}: {err.message}")
+            _read_valid_index(path)
+        except click.ClickException as exc:
+            errors.append(exc.message)
 
     if errors:
         for line in errors:
@@ -137,7 +143,7 @@ def render_show(index_path: Path) -> str:
     Reads a single ``dreams/YYYY-WNN/index.json`` and returns the ranked,
     one-screen digest a reviewer reads before opening the per-kind files.
     """
-    data = json.loads(index_path.read_text(encoding="utf-8"))
+    data = _read_valid_index(index_path)
     candidates = data.get("candidates", {})
     totals = data.get("totals", {})
     total = sum(totals.values())
@@ -208,14 +214,10 @@ def render_show(index_path: Path) -> str:
 
 
 @main.command("show")
-def cmd_show() -> None:
-    """Print a ranked, human-readable digest of the committed dream run.
-
-    No args. Reads only the latest committed ``dreams/*/index.json`` and
-    prints the candidates ranked by evidence, the spec-drift headline, and
-    per-kind totals. Writes nothing, needs no network or secrets. Exits 0.
-    """
-    index_path = _latest_index()
+@click.argument("path", required=False, type=click.Path(exists=True, path_type=Path))
+def cmd_show(path: Path | None = None) -> None:
+    """Show a saved run directory or index.json, defaulting to the latest bundled run."""
+    index_path = _index_path(path) if path is not None else _latest_index()
     if index_path is None:
         click.echo("show: no committed dream run to display")
         return

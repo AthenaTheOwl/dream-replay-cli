@@ -88,8 +88,12 @@ uv run python -m dream_replay_cli run \
     --out ./dreams/2026-W26
 ```
 
-`run` requires `--week` and `--run-date`; `show` and `validate` take no
-args and read only the committed corpus.
+`show` and `validate` accept the run directory or its `index.json`. Read
+your own output with `dreamreplay show ./dreams/2026-W26` and
+`dreamreplay validate ./dreams/2026-W26`. With the June trace sample,
+that week has zero candidates. With no path, both commands read the
+bundled W25 example, which has eight. An installed wheel includes the
+example proposals and their schema.
 
 ## How it connects
 
