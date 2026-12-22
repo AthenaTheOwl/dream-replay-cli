@@ -1,4 +1,4 @@
-# Memory candidates: 2026-W25
+# Memory candidates — 2026-W25
 
 > 3 candidate(s). Threshold: value length >= 8, appears in >= 3 events.
 

@@ -1,4 +1,4 @@
-# Skill candidates: 2026-W25
+# Skill candidates — 2026-W25
 
 > 2 candidate(s). Threshold: bigram count >= 3.
 
