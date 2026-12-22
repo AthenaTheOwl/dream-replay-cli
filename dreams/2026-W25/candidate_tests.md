@@ -1,4 +1,4 @@
-# Test candidates — 2026-W25
+# Test candidates: 2026-W25
 
 > 2 candidate(s). Threshold: one candidate per failure event.
 

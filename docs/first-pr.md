@@ -17,22 +17,22 @@ test suite is deterministic and offline.
 
 New:
 
-- `pyproject.toml` — Python 3.11, `uv` discipline, pinned deps
+- `pyproject.toml`: Python 3.11, `uv` discipline, pinned deps
   (`pydantic`, `jsonschema`, `click`)
-- `cli/main.py` — `click` group with one command, `run`
+- `cli/main.py`: `click` group with one command, `run`
 - `src/__init__.py`
 - `src/ingest/__init__.py`
-- `src/ingest/trace_loader.py` — `TraceAdapter` protocol + reference
+- `src/ingest/trace_loader.py`: `TraceAdapter` protocol + reference
   adapter for the trace-to-eval-harness event format
-- `src/ingest/spec_ledger.py` — Markdown parser extracting `R-*-NNN` IDs
-- `src/ingest/decision_ledger.py` — Markdown parser for `DEC-NNN-*` files
+- `src/ingest/spec_ledger.py`: Markdown parser extracting `R-*-NNN` IDs
+- `src/ingest/decision_ledger.py`: Markdown parser for `DEC-NNN-*` files
 - `src/synthesize/__init__.py`
-- `src/synthesize/candidate_skills.py` — pattern-frequency rule
-- `src/synthesize/candidate_memory.py` — fact-recurrence rule
-- `src/synthesize/candidate_tests.py` — failed-trace promotion rule
-- `src/synthesize/candidate_spec_amendments.py` — decision-evidence
+- `src/synthesize/candidate_skills.py`: pattern-frequency rule
+- `src/synthesize/candidate_memory.py`: fact-recurrence rule
+- `src/synthesize/candidate_tests.py`: failed-trace promotion rule
+- `src/synthesize/candidate_spec_amendments.py`: decision-evidence
   mismatch rule
-- `src/render/dreams_dir.py` — file writer + index.json emitter
+- `src/render/dreams_dir.py`: file writer + index.json emitter
 - `schemas/dream.schema.json`
 - `tests/fixtures/portfolio_sample/traces/event_log_2026-W25.jsonl`
 - `tests/fixtures/portfolio_sample/specs/0001-foundation/requirements.md`
@@ -44,9 +44,9 @@ New:
 - `tests/test_ingest_decisions.py`
 - `tests/test_synthesize.py`
 - `tests/test_render.py`
-- `tests/test_end_to_end.py` — integration test that runs the full
+- `tests/test_end_to_end.py`: integration test that runs the full
   pipeline and diffs against `expected_dreams/`
-- `tests/test_determinism.py` — runs twice, asserts byte-identical
+- `tests/test_determinism.py`: runs twice, asserts byte-identical
 - `scripts/voice_lint.py`
 - `scripts/spec_check.py`
 - `scripts/validate_schemas.py`
@@ -55,9 +55,9 @@ New:
 
 Modified:
 
-- `README.md` — replace "How to run" placeholder with the real command
-- `specs/0001-foundation/tasks.md` — check off the spec-0002 rows
-- `AGENTS.md` — point Gates section at the real scripts
+- `README.md`: replace "How to run" placeholder with the real command
+- `specs/0001-foundation/tasks.md`: check off the spec-0002 rows
+- `AGENTS.md`: point Gates section at the real scripts
 
 ## Verification
 

@@ -1,4 +1,4 @@
-# DEC-001 — Promotion gate rules
+# DEC-001: Promotion gate rules
 
 ## Status
 Accepted, 2026-06-22.
@@ -44,7 +44,7 @@ rule is the same across the portfolio and across weeks.
   next generation of synthesis rules.
 
 ## References
-- `STATUS.md` — current state and feature queue.
-- `specs/0001-foundation/requirements.md` — R-DRM-004, R-DRM-008.
-- `specs/0002-runnable-cli/requirements.md` — R-DRM-011 through
+- `STATUS.md`: current state and feature queue.
+- `specs/0001-foundation/requirements.md`: R-DRM-004, R-DRM-008.
+- `specs/0002-runnable-cli/requirements.md`: R-DRM-011 through
   R-DRM-021.

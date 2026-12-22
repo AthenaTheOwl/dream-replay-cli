@@ -1,4 +1,4 @@
-# STATUS — DreamReplay
+# STATUS: DreamReplay
 
 Snapshot of the v0.1 release. The three sections below are the contract
 the factory reads.
@@ -24,7 +24,7 @@ the factory reads.
   portfolio sample).
 - Promotion-gate rules documented at
   `decisions/DEC-001-promotion-gate-rules.md`.
-- Methodology recorded at `docs/methodology.md` — how the rules score
+- Methodology recorded at `docs/methodology.md`: how the rules score
   patterns, why thresholds were chosen, what calibration means here.
 
 ## Known limits
@@ -37,7 +37,7 @@ the factory reads.
 - The `dreams/` auto-archiver (four-week stale-candidate cleanup) is
   named in the design but not implemented; archival is manual today.
 - `voice_lint.py` enforces a banlist plus a no-antithetical-reversal
-  check. It does not catch every stylistic regression — the banlist is
+  check. It does not catch every stylistic regression. The banlist is
   intentionally narrow.
 - Calibration today means re-running the CLI twice and diffing.
   Per-candidate confidence scoring is queued, not built.
@@ -50,7 +50,7 @@ the factory reads.
 - LangGraph trace adapter (spec 0003, R-DRM-011 candidate).
 - LLM-assisted candidate synthesis behind a `--llm` flag, default off.
   Determinism contract relaxes to "same seed, same model, byte-equal".
-- `scripts/archive_dreams.py` — move `dreams/YYYY-WNN/` directories
+- `scripts/archive_dreams.py`: move `dreams/YYYY-WNN/` directories
   older than four weeks under `dreams/archived/`.
 - Per-candidate confidence score in `index.json` so the promotion gate
   can sort.

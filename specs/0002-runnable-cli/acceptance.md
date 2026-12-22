@@ -1,4 +1,4 @@
-# Spec 0002 — Acceptance (DreamReplay v0.1)
+# Spec 0002: Acceptance (DreamReplay v0.1)
 
 v0.1 is done when, in a clean checkout:
 

@@ -6,14 +6,14 @@ opens the file and says yes. The CLI proposes; the gate is a human.
 
 ## What it does
 
-Every agent framework in 2026 ships a runtime — LangGraph, CrewAI, Bedrock Agents,
+Every agent framework in 2026 ships a runtime: LangGraph, CrewAI, Bedrock Agents,
 the OpenAI Agents SDK. None of them ship a replay plane: a deliberate offline pass
 over the week's traces that proposes changes to the long-running system instead of
 mutating it in place. An agent that learns by overwriting itself mid-flight has no
 audit trail and no veto. This is the veto.
 
-dream-replay-cli reads three things — a trace log, a spec ledger, a decision
-ledger — and writes one weekly `dreams/YYYY-WNN/` directory: candidate skills,
+dream-replay-cli reads three things: a trace log, a spec ledger, a decision
+ledger, and writes one weekly `dreams/YYYY-WNN/` directory: candidate skills,
 candidate memory updates, candidate tests, candidate spec amendments, and an
 `index.json` so the promotion gate can iterate. It is a CLI, not a service. It
 writes files, not database rows. A reviewer reads the week in under thirty minutes.

@@ -1,4 +1,4 @@
-# Spec amendment candidates — 2026-W25
+# Spec amendment candidates: 2026-W25
 
 > 1 candidate(s). Threshold: ID referenced in traces but absent from spec ledger.
 

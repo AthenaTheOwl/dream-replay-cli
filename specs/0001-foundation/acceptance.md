@@ -1,4 +1,4 @@
-# Spec 0001 — Acceptance (DreamReplay)
+# Spec 0001: Acceptance (DreamReplay)
 
 v0 (this scaffold PR) is done when:
 

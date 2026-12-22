@@ -1,4 +1,4 @@
-# Spec 0002 — Acceptance (DreamReplay v0.1, design ledger)
+# Spec 0002: Acceptance (DreamReplay v0.1, design ledger)
 
 Mirror of `specs/0002-runnable-cli/acceptance.md` under the
 contract-named `specs/0002-design/` path.
