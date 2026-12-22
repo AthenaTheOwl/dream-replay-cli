@@ -1,6 +1,6 @@
-# Spec 0001 — Tasks (DreamReplay)
+# Spec 0001: Tasks (DreamReplay)
 
-First PR (the scaffold — this commit):
+First PR (the scaffold, this commit):
 
 - [x] R-DRM-001 scaffold: README + LICENSE + AGENTS.md + .gitignore
 - [x] R-DRM-001 specs/0001-foundation/ requirements + design + tasks + acceptance

@@ -1,4 +1,4 @@
-# AGENTS.md — dream-replay-cli
+# AGENTS.md: dream-replay-cli
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in this
 repo. Conventions match the rest of the AthenaTheOwl portfolio so an
@@ -10,7 +10,7 @@ procurement-negotiation-lab recognizes the shape.
 An open-source CLI that ingests trace logs plus spec and decision
 ledgers and emits a weekly `dreams/YYYY-WNN/` directory of candidate
 skills, memory updates, tests, and spec amendments. The CLI proposes;
-a human promotes. The promotion gate is the entire point — the moment
+a human promotes. The promotion gate is the entire point: the moment
 you remove it, this becomes another auto-learning experiment that
 quietly corrupts the long-running system.
 
@@ -37,11 +37,11 @@ These roles exist in the spec ledger; v0 does not implement them.
 ## Gates (will land in spec 0002)
 
 - `voice_lint.py` mirrored from athena-site
-- `spec_check.py` — every `R-DRM-*` ID in `specs/` must be implemented or
+- `spec_check.py`: every `R-DRM-*` ID in `specs/` must be implemented or
   tested by the time its parent PR merges
-- `validate_schemas.py` — `dream.schema.json` validates against an
+- `validate_schemas.py`: `dream.schema.json` validates against an
   example `dreams/YYYY-WNN/index.json` fixture
-- `dogfood_check.py` — every shipped release must include a `dreams/`
+- `dogfood_check.py`: every shipped release must include a `dreams/`
   output from the author's own portfolio
 
 ## Out of scope
